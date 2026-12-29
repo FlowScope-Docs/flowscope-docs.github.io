@@ -36,7 +36,7 @@ Drop PNG files here using the **exact filenames** below. Chapters reference `./a
 | `chart-search-detail.png` | 04, 07 | Search + detail / highlight | Pending |
 | `table-mode-filters.png` | 04 | Modes + filters | Pending |
 | `table-export.png` | 04 | CSV / XLSX export | Pending |
-| `editor-monitor-split.png` | 04 | Monitor split control | Pending |
+| `detail-monitor-button.png` | 04 | Monitor button on a job | Pending |
 | `node-form-sections.png` | 06 | Form section order | Pending |
 | `node-form-schedule-multi.png` | 06, 08 | Multi run-times | Pending |
 | `node-form-depends-on.png` | 06, 07 | Depends-on picker | Pending |

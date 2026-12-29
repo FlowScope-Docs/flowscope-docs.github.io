@@ -1,6 +1,6 @@
 # 04 - Chart and Table
 
-**Who:** Everyone (Edit, Focus tools, and the Monitor split: Editor+ for edit; Focus and export are available to anyone who can open Chart)
+**Who:** Everyone (editing is Editor+)
 
 ---
 
@@ -12,8 +12,8 @@
 
 | Role | Can |
 |------|-----|
-| Viewer | Browse Chart and Table, search and filter, read Detail, export Table rows, open Chart from Table, use Chart Focus and PNG export |
-| Editor+ | Everything above, plus create and edit through the form window, bulk scope tags, and the Monitor split on job nodes |
+| Viewer | Browse Chart and Table, search and filter, read Detail, export Table rows, open Chart from Table, use Chart Focus and PNG export, open Monitor from a job |
+| Editor+ | Everything above, plus create and edit through the form window, and bulk scope tags |
 
 ## When to use
 
@@ -23,7 +23,7 @@
 | Find by owner, scope, or notes, or export | Table |
 | Read one node’s fields | Either view → detail sidebar |
 | Change a node | Detail **Edit** → form window → **Apply** → **Save draft** |
-| Open Monitor for a job | Editor+ Monitor split, or Open lineage from Monitor |
+| Open Monitor for a job | **Monitor** button in the job's detail sidebar |
 
 A **Scope** in the navbar narrows Chart, Table, and Monitor together. The lens is tagged nodes plus data-lineage upstream. **All** is the full graph. `?scope=<slug>` shares a lens. A node link with `?node=` and no `?scope=` opens **All**.
 
@@ -34,9 +34,9 @@ A **Scope** in the navbar narrows Chart, Table, and Monitor together. The lens i
 ### Explore the Chart
 
 1. Open **Chart** (`/?view=chart`).
-2. Pan and zoom. The **MiniMap** sits at the bottom-left. Layout follows data edges (`feeds`, `produces`, `exports_to`), left to right. Schedule **Depends on** edges do not place the nodes.
+2. Pan and zoom. The **MiniMap** at the bottom-left shows every card as a colored block and outlines the area you are viewing. Drag or scroll in it to move around. Layout follows data edges (`feeds`, `produces`, `exports_to`), left to right. Schedule **Depends on** edges do not place the nodes.
 3. In the left sidebar, search by the node’s own fields: name, schema, table, owner, purpose, notes, a timed schedule, the Livyatan URL, or a pasted CML job id. Dependent jobs do not match on the prerequisite name buried in “After …”. The internal node id is not searchable.
-4. Under search, filter the **list** with **All / Table / Job / Sheet / Looker**. The canvas stays complete. **Owner** stays in the **Filters** popover.
+4. Under search, narrow the **list** with **All / Table / Job / Sheet / Looker** or the **Owner** chip, which opens a searchable list of owners. Neither changes the canvas. Search does: it fades nodes that do not match and highlights the ones that do. Results are grouped by type, and hovering a row shows its full path.
 5. Click a node. The right sidebar opens with Detail and pushes the canvas narrower without changing zoom. Clicking empty canvas once does nothing. Double-click empty canvas zooms toward the pointer when nothing is selected. With a selection or Focus on, that double-click clears the selection or leaves Focus and does not zoom.
 6. Read highlighting. Data upstream and downstream follow `feeds` / `produces` / `exports_to`. Prerequisite and dependent jobs highlight when a `job_dependency` applies. Those schedule edges show in context (selection or hover), not as a permanent overlay of every dependency.
 7. **Focus** (toolbar or sidebar) limits the canvas to the anchor node, every data-lineage upstream node, and one hop of data downstream. Further downstream and Depends-on edges stay hidden. The visible piece is laid out on its own. Exit from the toolbar, the sidebar, Esc, or a double-click on empty canvas. Exit keeps the current selection and restores the camera. Choosing another node while Focus is on does not move the cone until you apply Focus again (**Focus this node**).
@@ -44,7 +44,7 @@ A **Scope** in the navbar narrows Chart, Table, and Monitor together. The lens i
 9. **Export** (camera on the Chart toolbar) downloads a PNG of the fitted visible graph. With Focus on, the PNG is the cone.
 10. Resize sidebars with the drag handles. Double-click a handle to reset width. **Fullscreen** hides the top chrome and both sidebars until you exit.
 
-Cards are the same on the canvas and in the list: a type-colored border, then two lines. **Table** shows schema, then table. **Looker** shows menu · submenu, then chart name. **Google Sheet** shows spreadsheet · page, then sheet name. **Job** shows name, then owner. Schedule text stays in the detail sidebar.
+Canvas cards have a type-colored border and two lines. **Table** shows schema, then table. **Looker** shows menu · submenu, then chart name. **Google Sheet** shows spreadsheet, then page. **Job** shows name, then owner. The sidebar list puts the most specific name first: table, page, chart name, or job name, with the rest underneath. Schedule text stays in the detail sidebar.
 
 <p class="shot-pending">Screenshot pending — assets/chart-canvas.png: Chart canvas with MiniMap and type legend</p>
 
@@ -56,23 +56,22 @@ If Editors see **graph warnings**, fix Source, Target, or Depends on in the form
 
 ### Read the Detail panel
 
-The right sidebar is details only. Editors use **Edit** in the header to open the form window. The sidebar has a **combined header** and three tabs: **Overview**, **Lineage**, and **Notes**.
+The right sidebar is details only. Editors use **Edit** in the header to open the form window. The sidebar has a **combined header** and two tabs: **Overview** and **Lineage**.
 
 **Header (always visible)**
 
 - Thin **type-colour** accent on the left; type label on top (Looker and Google Sheet include the chart or sheet name in that line).
-- **View only** badge for viewers. Icon buttons for **Edit** (Editor+), **Monitor** (jobs), **Focus** or **Focus this node** / **Exit focus** on Chart, **View chart** on Table, and **Close**.
+- **View only** badge for viewers. Icon buttons for **Edit** (Editor+), **View table** or **View chart**, **Monitor** and **Open job page** (jobs), **Focus** / **Focus this node** / **Exit focus** on Chart, and **Close**.
 - Node **name**, then a **location** line: tables show `schema.table` with copy; Looker and Sheet show menu/submenu or spreadsheet/page (no copy). Jobs have no location line.
 - **Summary strip:** Owner · Refresh · Sources **N** · Targets **N** (empty Owner or Refresh shows **—**). Click a count to open **Overview** and scroll to **Data flow**. Adhoc and realtime **Refresh** appear here.
 - **Graph warnings** (if any) collapse in an amber banner above the tabs.
 
 **Tabs**
 
-- **Overview** — Identity (created and updated by, schema/table or Looker/Sheet fields, last updated, scope tags), then **Data flow** (direct **Source tables** and **Target tables**). For **jobs**, this lists the configured source and target tables. For **tables**, **Google Sheet**, and **Looker Studio**, it shows tables one data job away, with a **via job** line when that applies. Unresolved table refs are muted, say “not in chart”, and are not clickable. Then Links (**Job ID** with copy for jobs), Resources, and Schedule when they apply. Owner and Refresh stay in the summary strip.
+- **Overview** — Scopes, Link, and for jobs **Job ID** (with copy) and Schedule. Then **Data flow** (direct **Source tables** and **Target tables**). For **jobs**, this lists the configured source and target tables. For **tables**, **Google Sheet**, and **Looker Studio**, it shows tables one data job away, with a **via job** line when that applies. Unresolved table refs are muted, say “not in chart”, and are not clickable. Then Resources (jobs), **Impact & notes** (business purpose, failure impact, notes), and who created and updated the node. Owner and Refresh stay in the summary strip.
 - **Lineage** — **Job relationships only** (prerequisite and dependent jobs for jobs; produced-by and feeds jobs for tables, sheets, and Looker). Click a row to select that node. There is no full transitive upstream/downstream list on this tab.
-- **Notes** — Business purpose, failure impact, and notes. The tab label dims when all of those are empty.
 
-**Empty fields:** Link, Scopes, Owner, Refresh, and Depends on (for dependent jobs) show **—** when blank. Most other empty fields are hidden. Empty Lineage and Notes tabs show a short placeholder.
+**Empty fields:** Link, Scopes, Owner, Refresh, and Depends on (for dependent jobs) show **—** when blank. Most other empty fields are hidden. An empty Lineage tab shows a short placeholder.
 
 **Schedule display rules** (in Overview unless noted):
 
@@ -101,17 +100,17 @@ When the workspace has at least one scope, Editors see row checkboxes on **All**
 
 Empty mode and “no results for filters” are different messages. Clear filters if the list looks wrong. A scope with no tagged seeds shows an empty state and a way back to **All**.
 
-### Open Monitor for a job (Editor+)
+### Open Monitor for a job
 
 On job nodes in the Chart or Table sidebar:
 
-1. Use the **Monitor** split.
-2. The primary action opens Monitor **Timeline** with that job’s name highlighted, when the job has reported at least once.
-3. The chevron opens Monitor **Table** with the job filter set.
+1. Click the **Monitor** button in the header.
+2. Monitor **Timeline** opens with that job’s name highlighted, when the job has reported at least once.
+3. To see its runs as rows, switch to **Table**. The job filter stays set.
 
 This uses Monitor `job` and `monitorView`. It does not leave a Chart `?node=` Focus link behind.
 
-<p class="shot-pending">Screenshot pending — assets/editor-monitor-split.png: Monitor split on a job node (Timeline and Table)</p>
+<p class="shot-pending">Screenshot pending — assets/detail-monitor-button.png: Monitor button on a job node</p>
 
 ## Form / field standards
 

@@ -104,7 +104,7 @@ Missed-run acknowledge, and the bridge from a still-running linked slot into the
 
 ### Jump from Chart/Table or share a link
 
-From a job on Chart or Table, Editor+ use the Monitor split to open Timeline or Table with that job focused ([04](04-chart-and-table.md)).
+From a job on Chart or Table, use the **Monitor** button in the detail sidebar to open Timeline with that job focused ([04](04-chart-and-table.md)).
 
 | Param | Effect |
 |-------|--------|

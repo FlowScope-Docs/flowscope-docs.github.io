@@ -59,7 +59,7 @@ Monitor times and schedule run times use **WIB (Asia/Jakarta)**. Telegram payloa
 **Keep / clear:**
 
 - Switching Monitor table and timeline **keeps** `job` and **clears** `execution` when leaving the table.
-- Chart or Table → Monitor (Monitor split) sets `job` and `monitorView`. It does not leave a Focus `?node=` behind.
+- Chart or Table → Monitor (**Monitor** button) sets `job` and `monitorView`. It does not leave a Focus `?node=` behind.
 - Table **View chart** and Monitor **Open lineage** select and pan on Chart. They do not enable Focus and they do not write `?node=`.
 
 ---
